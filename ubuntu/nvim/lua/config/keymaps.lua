@@ -27,3 +27,8 @@ vim.keymap.set("v", "<leader>d", '"_d', { noremap = true, silent = true, desc = 
 -- If you want to explicitly yank and delete, use leader+x
 vim.keymap.set("n", "<leader>x", "d", { noremap = true, silent = true, desc = "Cut (delete and yank)" })
 vim.keymap.set("v", "<leader>x", "d", { noremap = true, silent = true, desc = "Cut (delete and yank)" })
+
+-- Map leader + ; for live grep (using snacks like the default leader + /)
+vim.keymap.set("n", "<leader>;", function()
+  Snacks.picker.grep()
+end, { noremap = true, silent = true, desc = "Grep (Root Dir)" })
