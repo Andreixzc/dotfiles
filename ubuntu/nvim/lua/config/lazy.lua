@@ -14,6 +14,9 @@ if not (vim.uv or vim.loop).fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
+-- Check if running in VSCode
+local in_vscode = vim.g.vscode ~= nil
+
 require("lazy").setup({
   spec = {
     -- add LazyVim and import its plugins
@@ -30,11 +33,13 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  install = { colorscheme = { "tokyonight", "habamax","sekke276/dark_flat.nvim" } },
+  install = { 
+    colorscheme = in_vscode and {} or { "tokyonight", "habamax","sekke276/dark_flat.nvim" }
+  },
   checker = {
-    enabled = true, -- check for plugin updates periodically
-    notify = false, -- notify on update
-  }, -- automatically check for plugin updates
+    enabled = not in_vscode, -- disable checker in VSCode
+    notify = false,
+  },
   performance = {
     rtp = {
       -- disable some rtp plugins

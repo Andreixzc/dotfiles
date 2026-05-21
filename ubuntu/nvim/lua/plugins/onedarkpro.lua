@@ -1,6 +1,8 @@
+-- Only load theme in regular Neovim, VSCode handles themes itself
 return {
   {
     "Mofiqul/vscode.nvim",
+    enabled = not vim.g.vscode, -- Only load in regular Neovim
     lazy = false,
     priority = 1000,
     config = function()

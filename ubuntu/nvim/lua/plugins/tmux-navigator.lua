@@ -1,5 +1,7 @@
+-- Disable tmux-navigator in VSCode since VSCode doesn't use tmux
 return {
   "christoomey/vim-tmux-navigator",
+  enabled = not vim.g.vscode, -- Only load in regular Neovim
   lazy = false,
   cmd = {
     "TmuxNavigateLeft",
