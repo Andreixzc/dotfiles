@@ -52,4 +52,11 @@
 
 
 background = black
-macos-titlebar-style = hidden
+
+# Nerd Font so LazyVim's file/git/diagnostic icons render instead of boxes.
+font-family = JetBrainsMono Nerd Font
+
+# native = normal macOS title bar with close/minimize/zoom buttons.
+# Alternatives: transparent (blends into the black background), tabs (tabs in the bar),
+# hidden (no bar at all — what this used to be). Ignored on Linux.
+macos-titlebar-style = native

@@ -42,7 +42,7 @@ if not in_vscode then
       local filepath = vim.fn.expand("%:p")
       -- Garante que o arquivo seja formatado corretamente
       vim.cmd("silent! write") -- salva antes de rodar
-      local result = vim.fn.system({ "/home/andrei/work/venvs/gv3/bin/black", "--line-length", "79", filepath })
+      local result = vim.fn.system({ vim.fn.exepath("black"), "--line-length", "79", filepath })
 
       -- Verifica se o comando foi executado corretamente
       if vim.v.shell_error ~= 0 then

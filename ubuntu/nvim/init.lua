@@ -79,7 +79,8 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile", "BufEnter" }, {
     -- 3. Se encontrar, desliga o diagnóstico (mensagens de erro)
     if #markers > 0 then
       -- Desabilita diagnósticos (o sublinhado e texto de erro)
-      vim.diagnostic.disable(0)
+      -- vim.diagnostic.disable() was removed in Neovim 0.12; enable(false) exists since 0.10
+      vim.diagnostic.enable(false, { bufnr = 0 })
       -- Opcional: Desliga o LSP completamente para este buffer (economiza RAM)
       vim.lsp.buf_detach_client(0, 1)
     end

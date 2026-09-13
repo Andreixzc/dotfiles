@@ -40,15 +40,26 @@ set showcmd
 " =============================================
 " System Clipboard Integration
 " =============================================
-" Make system clipboard the default for all operations
-set clipboard=unnamedplus
+" Make system clipboard the default for all operations.
+" 'unnamedplus' only exists on Linux/X11; on macOS the system clipboard is the '*' register.
+if has('unnamedplus')
+    set clipboard=unnamed,unnamedplus
+else
+    set clipboard=unnamed
+endif
 
 " Standard copy/paste keyboard shortcuts
-vnoremap <C-c> "+y     " Visual mode: Ctrl+C copies selection
-nnoremap <C-c> "+y     " Normal mode: Ctrl+C copies (needs motion)
-nnoremap <C-v> "+p     " Normal mode: Ctrl+V pastes after cursor
-inoremap <C-v> <C-r>+  " Insert mode: Ctrl+V pastes at cursor
-vnoremap <C-x> "+d     " Visual mode: Ctrl+X cuts selection
+" (comments must NOT go at the end of a mapping line -- vim treats them as keystrokes)
+" Visual mode: Ctrl+C copies selection
+vnoremap <C-c> "+y
+" Normal mode: Ctrl+C copies (needs motion)
+nnoremap <C-c> "+y
+" Normal mode: Ctrl+V pastes after cursor
+nnoremap <C-v> "+p
+" Insert mode: Ctrl+V pastes at cursor
+inoremap <C-v> <C-r>+
+" Visual mode: Ctrl+X cuts selection
+vnoremap <C-x> "+d
 
 " Select and copy entire file with Ctrl-A
 nnoremap <C-a> :%y+<CR>
@@ -94,9 +105,21 @@ set ttimeoutlen=0
 set ttyfast
 
 
+" Format Python with black on save. Uses the active virtualenv's black first (so a
+" project's pinned version wins), then black on PATH (brew "black"), and does
+" nothing if neither exists -- no hardcoded /home or /Users paths.
 function! FormatWithBlack()
+    let l:black = ''
+    if !empty($VIRTUAL_ENV) && executable($VIRTUAL_ENV . '/bin/black')
+        let l:black = $VIRTUAL_ENV . '/bin/black'
+    elseif executable('black')
+        let l:black = exepath('black')
+    endif
+    if empty(l:black)
+        return
+    endif
     silent! write
-    silent! !/home/andrei/work/venvs/gv3/bin/black --line-length 79 %
+    silent! execute '!' . shellescape(l:black) . ' --quiet --line-length 79 ' . shellescape(expand('%:p'))
     silent! edit
 endfunction
 
