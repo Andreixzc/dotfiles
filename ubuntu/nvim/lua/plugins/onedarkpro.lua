@@ -37,11 +37,7 @@ return {
         }
       })
       
-      -- Use the dark theme
-      vim.cmd("colorscheme vscode")
-      
-      -- Alternatively, use light theme with:
-      -- vim.cmd("colorscheme vscode_light")
+      -- The active theme is picked in themes.lua (<leader>th, remembers your choice)
     end,
   }
 }

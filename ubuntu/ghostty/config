@@ -52,9 +52,11 @@
 
 
 background = black
+background-opacity = 100
 
 # Nerd Font so LazyVim's file/git/diagnostic icons render instead of boxes.
 font-family = JetBrainsMono Nerd Font
+font-size = 25
 
 # native = normal macOS title bar with close/minimize/zoom buttons.
 # Alternatives: transparent (blends into the black background), tabs (tabs in the bar),

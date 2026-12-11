@@ -5,6 +5,20 @@
 -- Exemplo de opções básicas
 vim.opt.swapfile = false
 
+-- `nvim .` (or any single folder): start in that folder on the dashboard instead
+-- of opening the file explorer on it. <leader>e still opens the explorer.
+if not vim.g.vscode and vim.fn.argc() == 1 and vim.fn.isdirectory(vim.fn.argv(0)) == 1 then
+  local dir = vim.fn.argv(0)
+  vim.cmd("%argdelete")
+  vim.cmd.cd(vim.fn.fnameescape(dir))
+  -- nvim already made a buffer for the folder before this file ran; drop it
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.fn.isdirectory(vim.api.nvim_buf_get_name(buf)) == 1 then
+      vim.api.nvim_buf_set_name(buf, "")
+    end
+  end
+end
+
 -- Bootstrap lazy.nvim, LazyVim e seus plugins
 require("config.lazy")
 
@@ -82,7 +96,10 @@ vim.api.nvim_create_autocmd({ "BufRead", "BufNewFile", "BufEnter" }, {
       -- vim.diagnostic.disable() was removed in Neovim 0.12; enable(false) exists since 0.10
       vim.diagnostic.enable(false, { bufnr = 0 })
       -- Opcional: Desliga o LSP completamente para este buffer (economiza RAM)
-      vim.lsp.buf_detach_client(0, 1)
+      -- (só os clientes anexados; detach de um cliente não anexado gera aviso)
+      for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
+        vim.lsp.buf_detach_client(0, client.id)
+      end
     end
   end,
 })

@@ -15,7 +15,17 @@ else
     {
       "neovim/nvim-lspconfig",
       opts = {
+        diagnostics = {
+          -- End-of-line messages only for warnings and errors; hints like
+          -- pyright's "X is not accessed" still show as greyed-out text
+          virtual_text = {
+            severity = { min = vim.diagnostic.severity.WARN },
+          },
+        },
         servers = {
+          -- ruff runs through nvim-lint (plugins/linting.lua) so it follows each
+          -- project's setup; without this Mason auto-starts its language server too
+          ruff = { enabled = false },
           pyright = {
             on_attach = function(client, bufnr)
               -- Check for .nolint or .disable-pyright marker files
