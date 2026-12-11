@@ -63,6 +63,13 @@ if not in_vscode then
     require("telescope.builtin").live_grep()
   end, { desc = "Live Grep", noremap = true, silent = true })
 
+  -- Same grep on Space + the key right of "." (printed "/" on the MacBook). Since the
+  -- MacBook switched to Brazilian ABNT2 on 2026-12-03 that key types ";", so <leader>/
+  -- stopped working from it. Right Option tapped alone also types "/" (Karabiner).
+  vim.keymap.set("n", "<leader>;", function()
+    require("telescope.builtin").live_grep()
+  end, { desc = "Live Grep", noremap = true, silent = true })
+
   vim.keymap.set("n", "<leader><leader>", function()
     require("telescope.builtin").find_files()
   end, { desc = "Find Files", noremap = true, silent = true })
